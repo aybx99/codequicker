@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>codequicker</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="logo">code<span>quicker</span></div>
+        <div class="live" id="live">
+          <span class="live-stat"><span id="live-wpm">0</span> wpm</span>
+          <span class="live-stat"><span id="live-acc">100</span>%</span>
+          <span class="live-stat" id="live-time">0:00</span>
+        </div>
+      </header>
+
+      <div class="problem-bar">
+        <span id="problem-title"></span>
+        <span class="chip" id="problem-category"></span>
+        <span class="pb" id="problem-pb"></span>
+      </div>
+
+      <main>
+        <div class="code-window" id="code-window"></div>
+      </main>
+
+      <footer>
+        <span><kbd>tab</kbd> restart</span>
+        <span><kbd>esc</kbd> problems &amp; settings</span>
+      </footer>
+
+      <div class="overlay hidden" id="results">
+        <div class="panel results-panel">
+          <div class="results-head">
+            <span id="res-title"></span>
+            <span class="badge hidden" id="res-pb-badge">new best</span>
+          </div>
+          <div class="tiles">
+            <div class="tile tile-hero">
+              <div class="tile-label">wpm</div>
+              <div class="tile-value" id="res-wpm"></div>
+              <div class="tile-delta" id="res-delta"></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">accuracy</div>
+              <div class="tile-value" id="res-acc"></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">time</div>
+              <div class="tile-value" id="res-time"></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">raw wpm</div>
+              <div class="tile-value" id="res-raw"></div>
+            </div>
+          </div>
+          <div class="history">
+            <div class="section-label">last runs on this problem — wpm</div>
+            <div class="bars" id="res-history"></div>
+          </div>
+          <div class="keys-row">
+            <div class="keys">
+              <div class="section-label">slowest keys</div>
+              <div id="res-slow"></div>
+            </div>
+            <div class="keys">
+              <div class="section-label">missed keys</div>
+              <div id="res-missed"></div>
+            </div>
+          </div>
+          <div class="overlay-hints">
+            <span><kbd>enter</kbd> next random</span>
+            <span><kbd>tab</kbd> retry</span>
+            <span><kbd>esc</kbd> menu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="menu">
+        <div class="panel menu-panel">
+          <div class="menu-settings" id="menu-settings"></div>
+          <button class="menu-random" id="menu-random">→ random problem</button>
+          <div class="menu-list" id="menu-list"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
