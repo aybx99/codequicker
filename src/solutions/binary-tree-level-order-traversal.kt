@@ -1,5 +1,5 @@
 // title: Binary Tree Level Order Traversal
-// category: trees
+// category: binary tree
 
 fun levelOrder(root: TreeNode?): List<List<Int>> {
     val res = mutableListOf<List<Int>>()
@@ -9,7 +9,7 @@ fun levelOrder(root: TreeNode?): List<List<Int>> {
         val level = mutableListOf<Int>()
         repeat(queue.size) {
             val node = queue.removeFirst()
-            level.add(node.`val`)
+            level.add(node.value)
             node.left?.let { queue.add(it) }
             node.right?.let { queue.add(it) }
         }

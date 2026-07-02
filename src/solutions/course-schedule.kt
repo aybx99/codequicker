@@ -1,5 +1,5 @@
 // title: Course Schedule
-// category: graphs
+// category: graph · bfs
 
 fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
     val adj = Array(numCourses) { mutableListOf<Int>() }

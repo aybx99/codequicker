@@ -1,5 +1,5 @@
 // title: Longest Substring Without Repeating Characters
-// category: sliding window
+// category: arrays · sliding window
 
 fun lengthOfLongestSubstring(s: String): Int {
     val last = HashMap<Char, Int>()

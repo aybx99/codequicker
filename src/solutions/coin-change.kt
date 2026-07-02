@@ -1,5 +1,5 @@
 // title: Coin Change
-// category: dynamic programming
+// category: dp · 1d
 
 fun coinChange(coins: IntArray, amount: Int): Int {
     val dp = IntArray(amount + 1) { amount + 1 }

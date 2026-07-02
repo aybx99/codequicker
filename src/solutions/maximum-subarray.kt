@@ -1,5 +1,5 @@
 // title: Maximum Subarray
-// category: arrays & hashing
+// category: dp · 1d
 
 fun maxSubArray(nums: IntArray): Int {
     var best = nums[0]

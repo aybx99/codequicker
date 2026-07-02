@@ -62,6 +62,14 @@ export function positionCaret(rc: RenderedCode, pos: number, windowEl: HTMLEleme
   rc.caretEl.style.transform = `translate(${x}px, ${y}px)`
 
   const line = target.parentElement as HTMLElement
-  const shift = Math.max(0, line.offsetTop + line.offsetHeight / 2 - windowEl.clientHeight * 0.45)
-  rc.codeEl.style.transform = `translateY(${-shift}px)`
+  const vShift = Math.max(0, line.offsetTop + line.offsetHeight / 2 - windowEl.clientHeight * 0.45)
+
+  // Horizontal follow: on a line wider than the window, scroll it so the caret
+  // (and the text right at it) stays on screen instead of running off the edge.
+  const winW = windowEl.clientWidth
+  const hShift = Math.max(0, x - winW * 0.6)
+  rc.codeEl.style.transform = `translate(${-hShift}px, ${-vShift}px)`
+
+  windowEl.classList.toggle('more-left', hShift > 0)
+  windowEl.classList.toggle('more-right', line.scrollWidth - hShift > winW + 1)
 }

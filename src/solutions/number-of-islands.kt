@@ -1,5 +1,5 @@
 // title: Number of Islands
-// category: graphs
+// category: graph · dfs
 
 fun numIslands(grid: Array<CharArray>): Int {
     fun sink(r: Int, c: Int) {

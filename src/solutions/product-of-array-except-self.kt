@@ -1,5 +1,5 @@
 // title: Product of Array Except Self
-// category: arrays & hashing
+// category: arrays · prefix sum
 
 fun productExceptSelf(nums: IntArray): IntArray {
     val res = IntArray(nums.size)

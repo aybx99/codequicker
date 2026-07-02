@@ -1,5 +1,5 @@
 // title: 3Sum
-// category: two pointers
+// category: arrays · two pointers
 
 fun threeSum(nums: IntArray): List<List<Int>> {
     nums.sort()

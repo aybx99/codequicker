@@ -1,5 +1,5 @@
 // title: House Robber
-// category: dynamic programming
+// category: dp · 1d
 
 fun rob(nums: IntArray): Int {
     var prev = 0

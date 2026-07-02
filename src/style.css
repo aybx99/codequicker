@@ -110,10 +110,41 @@ header {
   border-radius: 999px;
 }
 
-.pb {
+.bar-right {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pb {
   font-size: 0.8rem;
   color: var(--sub);
+}
+
+.scope-pill {
+  background: var(--surface);
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.scope-pill::before {
+  content: '◉ ';
+  opacity: 0.6;
+}
+
+.scope-pill:hover {
+  color: var(--text);
+}
+
+.scope-pill.scoped {
+  color: var(--accent);
+  border-color: var(--sub-dim);
 }
 
 /* ---------- code area ---------- */
@@ -131,6 +162,38 @@ main {
   line-height: 1.75;
   -webkit-mask-image: linear-gradient(#000 88%, transparent);
   mask-image: linear-gradient(#000 88%, transparent);
+}
+
+/* Edge fades hinting a line continues off-screen (toggled from positionCaret). */
+.code-window::before,
+.code-window::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.code-window::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), rgba(50, 52, 55, 0));
+}
+
+.code-window::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), rgba(50, 52, 55, 0));
+}
+
+.code-window.more-left::before {
+  opacity: 1;
+}
+
+.code-window.more-right::after {
+  opacity: 1;
 }
 
 .code {
@@ -427,12 +490,63 @@ kbd {
   border-color: var(--accent);
 }
 
+.menu-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.scope-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.scope-opt.active {
+  background: var(--accent);
+  color: var(--surface-2);
+}
+
+.scope-hint {
+  color: var(--sub-dim);
+  font-size: 0.78rem;
+}
+
 .menu-cat {
   color: var(--sub);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin: 0.7rem 0 0.3rem;
+}
+
+.menu-cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.menu-cat-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.menu-cat-btn.active {
+  color: var(--accent);
+}
+
+.menu-cat-count {
+  color: var(--sub-dim);
+  letter-spacing: 0;
 }
 
 .menu-item {
